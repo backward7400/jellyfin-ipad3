@@ -202,4 +202,3 @@ Se añadió [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md) con:
 - Observación detallada del certificado actual: raíces del iPad ya actualizadas, `TLSFix` solo para `com.apple.CFNetwork`, servidor solo TLS 1.2/1.3 con ECDSA `YE2 → Root YE → ISRG Root X2 → ISRG Root X1` y sin cadena RSA.
 - Procedimiento recomendado para emitir con `acme.sh --keylength 2048` un certificado RSA de Let's Encrypt con cadena clásica a `ISRG Root X1`, importarlo en DSM, asignarlo al proxy inverso de `jellyfin.example.com` y verificarlo con `openssl`.
 - Plan alternativo si el certificado RSA tampoco resuelve la reproducción directa.
-- Repositorio publicado en GitHub: `git@github.com:backward7400/jellyfin-ipad3.git`, rama `main`.
