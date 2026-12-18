@@ -1,6 +1,6 @@
 # Historial de cambios · Jellyfin iPad 3
 
-Registro cronológico del proyecto. El directorio no es un repositorio Git, así que este archivo actúa como trazabilidad de decisiones, fallos encontrados y pruebas realizadas.
+Registro cronológico del proyecto. Complementa el historial de Git con las decisiones, fallos encontrados y pruebas realizadas.
 
 > No incluir tokens, contraseñas, `localStorage` del iPad ni registros con `ApiKey` en este archivo ni en mensajes públicos.
 
@@ -143,20 +143,29 @@ Cambios realizados:
 
 ---
 
-## Estado de archivos tras esta sesión
+## Estado de archivos tras estas sesiones
 
 - `index.html`: cliente activo con overlay HTML, pista WebVTT nativa para pantalla completa, arranque de vídeo inmediato, scroll bloqueado y una sola capa fija durante la reproducción.
-- `proxy_server.py`: sin cambios funcionales en esta sesión; el filtro de subtítulos sigue como código heredado.
-- `README.md`: actualizado al comportamiento real.
-- `ESTADO_PROYECTO.md`: estado de traspaso actualizado.
+- `proxy_server.py`: upstream configurable (`host`, `https://host` o `http://host:8096`), caché solo en estáticos, sirve únicamente `/` e `/index.html`, oculta credenciales en logs y marca la página con `window.__JELLYFIN_PROXY__` para que el cliente use el proxy sin depender de `?proxy=1`.
+- `README.md`: manual de uso y despliegue.
+- `ESTADO_PROYECTO.md`: estado de traspaso y diagnóstico.
+- `DESPLIEGUE_NAS.md`: guía de despliegue y diagnóstico TLS.
+- `docker-compose.yml`: despliegue en contenedor con `--network host` y Jellyfin local por HTTP.
 - `CHANGELOG.md`: este historial.
+
+## Despliegue en el NAS y publicación (18 dic 2026)
+
+- `proxy_server.py` acepta `--upstream` con esquema, host y puerto; se despliega en contenedor `python:3-alpine` con red del host y `--upstream http://127.0.0.1:8096`, de modo que el firewall no necesita abrir el 8096.
+- `Cache-Control: no-store` se aplica solo a los estáticos; se respetan las cabeceras de caché de Jellyfin para medios.
+- `index.html`: comprobación de sesión con `pViews()` (coherente con Jellyfin 12) y `hideOverlays()` detiene el envío de progreso y manda `Stopped`.
+- El proxy inyecta una marca en la página servida para que la app detecte el proxy automáticamente aunque se abra sin `?proxy=1` o desde un icono de pantalla de inicio.
+- Repositorio saneado y publicado como software libre bajo licencia MIT.
 
 ## Pendientes opcionales
 
-- Eliminar `/tmp/opencode/ipad-http.localstorage` (contiene token de sesión) y otros temporales de diagnóstico cuando no hagan falta.
-- Publicar el repositorio en GitHub y desplegar `proxy_server.py` en el NAS.
-- Investigar la causa exacta del fallo de AVFoundation por HTTPS directo (TLSFix / raíces instaladas), sin cambios en el iPad.
+- Investigar la causa exacta del fallo de AVFoundation por HTTPS directo (TLSFix / raíces instaladas / cadena ECDSA), sin cambios en el iPad.
 - Implementar controles HTML propios si se quiere sustituir a los controles nativos.
+- Probar el certificado RSA 2048 encadenado a `ISRG Root X1` para eliminar la dependencia del proxy.
 
 ---
 

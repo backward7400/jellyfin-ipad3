@@ -47,7 +47,7 @@ Luego abre:
 https://jellyfin.example.com/web/ipad3.html
 ```
 
-(El cliente ya viene con `https://jellyfin.example.com` como servidor por defecto.)
+(El cliente trae `https://jellyfin.example.com` como marcador de ejemplo: escribe tu dominio real.)
 
 Si Jellyfin está detrás de una subcarpeta (por ejemplo `/jellyfin`):
 
@@ -125,7 +125,7 @@ El proxy debe permanecer ejecutándose en una máquina encendida y accesible por
 ## 3. Uso en el iPad
 
 1. Abre la URL en **Safari**.
-2. La URL base de Jellyfin ya viene puesta: `https://jellyfin.example.com`. Cámbiala solo si usas otra ruta, por ejemplo `https://jellyfin.example.com/jellyfin`.
+2. Escribe la URL base de tu Jellyfin (el campo muestra `https://jellyfin.example.com` como ejemplo). Si usas una subcarpeta, añádela, por ejemplo `https://tu-dominio/jellyfin`.
 3. Usuario y contraseña → **Entrar**.
 4. Recomendado: **Compartir → Añadir a pantalla de inicio**. Se abrirá a pantalla completa como una app.
 
@@ -145,7 +145,7 @@ El progreso, “Continuar viendo” y “visto” se guardan en Jellyfin, así q
 
 Tu Jellyfin va por HTTPS, así que revisa esto:
 
-**Comprobado en tu servidor (`jellyfin.example.com`)**: certificado Let's Encrypt válido con SAN `*.example.com`, TLS 1.2 operativo (`ECDHE-ECDSA-AES128-GCM-SHA256`), fallback a HTTP/1.1 y CORS `*`. El servidor presenta actualmente una cadena ECDSA moderna (`example.com → YE2 → Root YE → ISRG Root X2 → ISRG Root X1`) y no ofrece cadena RSA. En este iPad 3 (iOS 8.4.1) la API funciona por HTTPS, pero AVFoundation falla al reproducir vídeo directo con esa cadena; las raíces del iPad ya están actualizadas y la prueba recomendada es servir un certificado RSA 2048 con cadena clásica a `ISRG Root X1`. Detalles y pasos en [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md).
+**Comprobado en un servidor real (dominio sustituido aquí por `jellyfin.example.com`)**: certificado Let's Encrypt válido con SAN `*.example.com`, TLS 1.2 operativo (`ECDHE-ECDSA-AES128-GCM-SHA256`), fallback a HTTP/1.1 y CORS `*`. El servidor presenta actualmente una cadena ECDSA moderna (`example.com → YE2 → Root YE → ISRG Root X2 → ISRG Root X1`) y no ofrece cadena RSA. En este iPad 3 (iOS 8.4.1) la API funciona por HTTPS, pero AVFoundation falla al reproducir vídeo directo con esa cadena; las raíces del iPad ya están actualizadas y la prueba recomendada es servir un certificado RSA 2048 con cadena clásica a `ISRG Root X1`. Detalles y pasos en [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md).
 
 Si cambias de servidor o de certificado, revisa:
 
@@ -241,3 +241,9 @@ La decisión de copiar o recodificar la sigue tomando el servidor: la app envía
 - Subtítulos: el `DeviceProfile` declara `SubtitleProfiles: [{ Format: 'vtt', Method: 'Drop' }]` y `EnableSubtitlesInManifest: false`. La app descarga el SRT por la API (`parseSrt()`), lo sincroniza con `timeupdate` (`updateSubOverlay()`) y lo pinta en `#subOverlay`. No hay pistas `EXT-X-MEDIA:TYPE=SUBTITLES`, así que Safari 8/AVPlayer no se confunde y los controles nativos funcionan. Para la pantalla completa nativa de iOS, `cuesToVtt()`/`attachNativeTrack()` crean una pista `<track>` WebVTT mediante Blob URL; se mantiene en modo `hidden` en modo normal y se activa con `webkitbeginfullscreen` / se desactiva con `webkitendfullscreen`.
 - Reanudación: se hace `seek` en el cliente (`currentTime`), sin doble offset en el transcode.
 - Progreso: `POST /Sessions/Playing`, `/Progress` cada 10 s y `/Stopped` al cerrar o terminar.
+
+---
+
+## 9. Licencia
+
+MIT. Ver [`LICENSE`](LICENSE).

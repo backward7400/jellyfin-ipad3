@@ -1593,6 +1593,7 @@ window.onerror = function (msg, src, line, col) {
   }
 
   function hideOverlays() {
+    if (pstate) stopReporting();
     pstate = null;
     subCues = null;
     dom.player.className = 'overlay hidden';
@@ -1737,7 +1738,7 @@ window.onerror = function (msg, src, line, col) {
         state.serverVersion = version;
         savePrefs();
         showApp();
-        apiGet('/Users/' + state.userId, function (err) {
+        apiGet(pViews(), function (err) {
           if (err && err.auth) {
             clearAuth();
             hideOverlays();
