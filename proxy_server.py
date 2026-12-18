@@ -8,6 +8,7 @@ También sirve únicamente index.html como cliente web.
 import argparse
 import http.client
 import http.server
+import json
 import os
 import re
 import ssl
@@ -107,6 +108,13 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
         except OSError:
             self.send_error(404)
             return
+        # Marca la página servida por el proxy para que el cliente use /jellyfin
+        # sin depender de ?proxy=1 (iconos de pantalla de inicio, URL sin query).
+        proxy_js = json.dumps(self.server.prefix).replace("</", "<\\/")
+        marker = ("<script>window.__JELLYFIN_PROXY__=" + proxy_js +
+                  ";</script>").encode("utf-8")
+        if b"<head>" in data and marker not in data:
+            data = data.replace(b"<head>", b"<head>" + marker, 1)
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))

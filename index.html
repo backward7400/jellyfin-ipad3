@@ -1715,8 +1715,9 @@ window.onerror = function (msg, src, line, col) {
 
   function boot() {
     readPrefs();
-    if (qs('proxy') === '1') {
-      state.server = location.protocol + '//' + location.host + '/jellyfin';
+    var proxyPath = window.__JELLYFIN_PROXY__ || '';
+    if (qs('proxy') === '1' || proxyPath) {
+      state.server = location.protocol + '//' + location.host + (proxyPath || '/jellyfin');
       savePrefs();
     }
     var forcedServer = qs('server');

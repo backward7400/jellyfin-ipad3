@@ -110,7 +110,7 @@ python3 /ruta/a/jellyfin-ipad3/proxy_server.py --host 0.0.0.0 --port 8080 \
 
 Para que el proxy llegue a `127.0.0.1:8096` debe ejecutarse en el propio NAS (o en un contenedor con `--network host`). El único puerto que hay que permitir en el firewall es el `8080` para la red local; el 8096 sigue cerrado.
 
-Abre en el iPad `http://IP-DEL-PROXY:8080/?proxy=1`. La app guardará como servidor `http://IP-DEL-PROXY:8080/jellyfin` y conservará la sesión existente. El proxy:
+Abre en el iPad `http://IP-DEL-PROXY:8080/` (o `...?proxy=1`, equivalente). El proxy inyecta una marca en la página para que la app use `http://IP-DEL-PROXY:8080/jellyfin` como servidor aunque se abra desde un icono de pantalla de inicio o sin query, y conserva la sesión existente. El proxy:
 
 - Reenvía `/jellyfin/...` a Jellyfin por HTTPS, transmitiendo por bloques de 64 KiB, admitiendo rangos HTTP (`206`, `Content-Range`) y sin almacenar las películas.
 - Sirve **únicamente** `/` e `/index.html`; el resto de archivos del proyecto (código, documentación, `.git`…) devuelven `404`.
