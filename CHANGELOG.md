@@ -176,7 +176,30 @@ Cambios realizados:
   - `GET /jellyfin/System/Info/Public` → `200`; `POST /jellyfin/Users/AuthenticateByName` vacío → `400` desde Jellyfin.
   - Log de prueba con `ApiKey=SECRETO_DE_PRUEBA` mostrado como `<oculto>`.
 - `python3 -m py_compile proxy_server.py` → correcto.
-- Repositorio Git local inicializado (`main`) con el estado funcional y `.gitignore`; pendiente de publicar en GitHub cuando se cree el repositorio y se autorice la clave SSH.
+- Repositorio Git local inicializado (`main`) con el estado funcional y `.gitignore`.
 - Proxy nuevo arrancado en el puerto `8080` (sustituye al anterior); `GET /` y `/jellyfin/System/Info/Public` → `200`, `/proxy_server.py` → `404`.
 - Diagnóstico TLS preliminar en el iPad por SSH documentado en la sección 6.4 de `ESTADO_PROYECTO.md`; sin cambios en el iPad.
 - Eliminada la copia temporal `/tmp/opencode/ipad-http.localstorage` y los archivos temporales de inspección de certificados.
+- Repositorio publicado en GitHub: `git@github.com:backward7400/jellyfin-ipad3.git`, rama `main`.
+- Añadida la guía [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md) con el despliegue en el NAS y la observación del certificado para Hermes.
+
+### Archivos del proyecto
+
+- `index.html`: cliente web activo.
+- `proxy_server.py`: proxy HTTP local configurable.
+- `README.md`: manual de uso y despliegue.
+- `ESTADO_PROYECTO.md`: estado de traspaso y diagnóstico.
+- `DESPLIEGUE_NAS.md`: guía de despliegue en el NAS y observación/prueba del certificado TLS.
+- `CHANGELOG.md`: historial cronológico de cambios.
+- `.gitignore`: exclusión de logs, `__pycache__` y temporales.
+
+### Documento de despliegue en NAS
+
+Se añadió [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md) con:
+
+- Instrucciones para clonar y ejecutar `proxy_server.py` en el NAS (incluido ejemplo de servicio `systemd`).
+- Comprobaciones `curl` esperadas y URL `?proxy=1` para el iPad.
+- Observación detallada del certificado actual: raíces del iPad ya actualizadas, `TLSFix` solo para `com.apple.CFNetwork`, servidor solo TLS 1.2/1.3 con ECDSA `YE2 → Root YE → ISRG Root X2 → ISRG Root X1` y sin cadena RSA.
+- Procedimiento recomendado para emitir con `acme.sh --keylength 2048` un certificado RSA de Let's Encrypt con cadena clásica a `ISRG Root X1`, importarlo en DSM, asignarlo al proxy inverso de `jellyfin.example.com` y verificarlo con `openssl`.
+- Plan alternativo si el certificado RSA tampoco resuelve la reproducción directa.
+- Repositorio publicado en GitHub: `git@github.com:backward7400/jellyfin-ipad3.git`, rama `main`.

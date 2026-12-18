@@ -14,7 +14,7 @@ La web oficial de Jellyfin no funciona en iOS 8: usa JavaScript moderno y APIs q
 
 Archivo único: `index.html`. No necesita build, npm ni servidor propio más allá de servirlo por HTTP/HTTPS.
 
-> Para retomar el desarrollo, consulta también [`ESTADO_PROYECTO.md`](ESTADO_PROYECTO.md): contiene el diagnóstico completo, las pruebas realizadas, el estado actual y los problemas pendientes. El registro cronológico de cambios está en [`CHANGELOG.md`](CHANGELOG.md).
+> Para retomar el desarrollo, consulta también [`ESTADO_PROYECTO.md`](ESTADO_PROYECTO.md): contiene el diagnóstico completo, las pruebas realizadas, el estado actual y los problemas pendientes. El registro cronológico de cambios está en [`CHANGELOG.md`](CHANGELOG.md). Para desplegar en el NAS y la prueba del certificado TLS, consulta [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md).
 
 ---
 
@@ -142,7 +142,7 @@ El progreso, “Continuar viendo” y “visto” se guardan en Jellyfin, así q
 
 Tu Jellyfin va por HTTPS, así que revisa esto:
 
-**Comprobado en tu servidor (`jellyfin.example.com`)**: certificado Let's Encrypt válido con SAN `*.example.com`, TLS 1.2 operativo (`ECDHE-ECDSA-AES128-GCM-SHA256`), fallback a HTTP/1.1 y CORS `*`. No hace falta instalar ningún perfil en el iPad.
+**Comprobado en tu servidor (`jellyfin.example.com`)**: certificado Let's Encrypt válido con SAN `*.example.com`, TLS 1.2 operativo (`ECDHE-ECDSA-AES128-GCM-SHA256`), fallback a HTTP/1.1 y CORS `*`. El servidor presenta actualmente una cadena ECDSA moderna (`example.com → YE2 → Root YE → ISRG Root X2 → ISRG Root X1`) y no ofrece cadena RSA. En este iPad 3 (iOS 8.4.1) la API funciona por HTTPS, pero AVFoundation falla al reproducir vídeo directo con esa cadena; las raíces del iPad ya están actualizadas y la prueba recomendada es servir un certificado RSA 2048 con cadena clásica a `ISRG Root X1`. Detalles y pasos en [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md).
 
 Si cambias de servidor o de certificado, revisa:
 
