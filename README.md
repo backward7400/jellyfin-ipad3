@@ -96,16 +96,19 @@ Opciones configurables (también por variables de entorno `PROXY_HOST`, `PROXY_P
 
 - `--host` (por defecto `0.0.0.0`)
 - `--port` (por defecto `8080`)
-- `--upstream` (por defecto `jellyfin.example.com`)
+- `--upstream` (por defecto `jellyfin.example.com`): acepta un host, `https://host` o una URL completa `http://host:8096`
 - `--prefix` (por defecto `/jellyfin`)
 - `--timeout` (por defecto `180` segundos)
 - `--index` (por defecto el `index.html` junto al script)
 
-Ejemplo para el NAS:
+Ejemplo para el NAS hablando con Jellyfin por HTTP local (sin abrir el 8096 al exterior):
 
 ```bash
-python3 /ruta/a/jellyfin-ipad3/proxy_server.py --host 0.0.0.0 --port 8080 --upstream jellyfin.example.com
+python3 /ruta/a/jellyfin-ipad3/proxy_server.py --host 0.0.0.0 --port 8080 \
+  --upstream http://127.0.0.1:8096
 ```
+
+Para que el proxy llegue a `127.0.0.1:8096` debe ejecutarse en el propio NAS (o en un contenedor con `--network host`). El único puerto que hay que permitir en el firewall es el `8080` para la red local; el 8096 sigue cerrado.
 
 Abre en el iPad `http://IP-DEL-PROXY:8080/?proxy=1`. La app guardará como servidor `http://IP-DEL-PROXY:8080/jellyfin` y conservará la sesión existente. El proxy:
 

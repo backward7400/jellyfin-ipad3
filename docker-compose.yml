@@ -1,0 +1,14 @@
+services:
+  jellyfin-ipad3:
+    image: python:3-alpine
+    container_name: jellyfin-ipad3
+    restart: unless-stopped
+    # Red del host para llegar a Jellyfin por 127.0.0.1:8096 sin abrir el 8096 al firewall.
+    network_mode: host
+    volumes:
+      - ./:/app:ro
+    working_dir: /app
+    command: >-
+      python3 /app/proxy_server.py
+      --host 0.0.0.0 --port 8080
+      --upstream http://127.0.0.1:8096

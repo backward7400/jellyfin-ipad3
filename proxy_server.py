@@ -21,6 +21,20 @@ DEFAULT_HOST = os.environ.get("PROXY_HOST", "0.0.0.0")
 DEFAULT_PORT = int(os.environ.get("PROXY_PORT", "8080"))
 DEFAULT_TIMEOUT = int(os.environ.get("UPSTREAM_TIMEOUT", "180"))
 
+
+def parse_upstream(value):
+    """Acepta 'host', 'http://host:8096' o 'https://host:puerto/ruta'."""
+    value = (value or "").strip()
+    if "://" not in value:
+        value = "https://" + value
+    parsed = urllib.parse.urlsplit(value)
+    scheme = parsed.scheme.lower()
+    if scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError("upstream no válido: %r" % (value,))
+    port = parsed.port or (443 if scheme == "https" else 80)
+    base_path = parsed.path.rstrip("/")
+    return scheme, parsed.hostname, port, base_path
+
 HOP_BY_HOP = (
     "host", "connection", "keep-alive", "proxy-connection",
     "transfer-encoding", "upgrade", "te", "trailer"
@@ -44,12 +58,6 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
         )
         self.log_message('"%s %s %s" %s %s', self.command, path,
                          self.request_version, str(code), str(size))
-
-    def end_headers(self):
-        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
-        self.send_header("Pragma", "no-cache")
-        self.send_header("Expires", "0")
-        super().end_headers()
 
     def _is_proxy(self):
         prefix = self.server.prefix
@@ -102,6 +110,9 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         if self.command != "HEAD":
@@ -113,6 +124,8 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
         path = parsed.path[len(prefix):] or "/"
         if parsed.query:
             path += "?" + parsed.query
+        if self.server.upstream_base_path:
+            path = self.server.upstream_base_path + path
 
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length) if length else None
@@ -124,23 +137,30 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
             headers[key] = value
         headers["Accept-Encoding"] = "identity"
 
-        context = ssl.create_default_context()
-        conn = http.client.HTTPSConnection(
-            self.server.upstream, 443, context=context,
-            timeout=self.server.upstream_timeout
-        )
+        if self.server.upstream_scheme == "https":
+            context = ssl.create_default_context()
+            conn = http.client.HTTPSConnection(
+                self.server.upstream, self.server.upstream_port, context=context,
+                timeout=self.server.upstream_timeout
+            )
+        else:
+            conn = http.client.HTTPConnection(
+                self.server.upstream, self.server.upstream_port,
+                timeout=self.server.upstream_timeout
+            )
         headers_sent = False
         try:
             conn.request(self.command, path, body=body, headers=headers)
             resp = conn.getresponse()
 
             self.send_response(resp.status, resp.reason)
+            upstream_prefix = "%s://%s" % (self.server.upstream_scheme, self.server.upstream_netloc)
             for key, value in resp.getheaders():
                 lk = key.lower()
                 if lk in UPSTREAM_SKIP:
                     continue
-                if lk == "location" and value.startswith("https://" + self.server.upstream):
-                    value = prefix + value[len("https://" + self.server.upstream):]
+                if lk == "location" and value.startswith(upstream_prefix):
+                    value = prefix + value[len(upstream_prefix):]
                 self.send_header(key, value)
 
             content_length = resp.getheader("Content-Length")
@@ -182,7 +202,11 @@ class ProxyServer(http.server.ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, address, upstream, prefix, timeout, index_path):
-        self.upstream = upstream
+        self.upstream_scheme, self.upstream, self.upstream_port, self.upstream_base_path = \
+            parse_upstream(upstream)
+        default_port = 443 if self.upstream_scheme == "https" else 80
+        self.upstream_netloc = self.upstream if self.upstream_port == default_port \
+            else "%s:%d" % (self.upstream, self.upstream_port)
         self.prefix = prefix
         self.upstream_timeout = timeout
         self.index_path = index_path
@@ -198,7 +222,7 @@ def main():
     parser.add_argument("--port", type=int, default=DEFAULT_PORT,
                         help="Puerto de escucha (por defecto 8080)")
     parser.add_argument("--upstream", default=DEFAULT_UPSTREAM,
-                        help="Host HTTPS de Jellyfin (por defecto jellyfin.example.com)")
+                        help="URL de Jellyfin: host, http://host:8096 o https://host (por defecto jellyfin.example.com)")
     parser.add_argument("--prefix", default=DEFAULT_PREFIX,
                         help="Prefijo de proxy (por defecto /jellyfin)")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
@@ -211,11 +235,15 @@ def main():
     if prefix == "/":
         parser.error("--prefix no puede ser /")
 
-    server = ProxyServer(
-        (args.host, args.port), args.upstream, prefix, args.timeout, args.index
-    )
-    print("Proxy en http://%s:%d/ -> https://%s/ (prefijo local %s)" % (
-        args.host, args.port, args.upstream, prefix), flush=True)
+    try:
+        server = ProxyServer(
+            (args.host, args.port), args.upstream, prefix, args.timeout, args.index
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
+    print("Proxy en http://%s:%d/ -> %s://%s%s (prefijo local %s)" % (
+        args.host, args.port, server.upstream_scheme, server.upstream_netloc,
+        server.upstream_base_path, prefix), flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
