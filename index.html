@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<title>Jellyfin · iPad 3</title>
+<style>
+*{-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;background:#0b0c10;color:#e7e9ee;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px}
+body{overflow:hidden;-webkit-text-size-adjust:100%}
+#main{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hidden{display:none!important}
+button{font-family:inherit;font-size:15px;color:#fff;background:#24262e;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+button:active{background:#343742}
+button:disabled{opacity:.5}
+.btn-primary{background:#00a4dc}
+.btn-primary:active{background:#008cbd}
+input[type=text],input[type=password],input[type=search]{width:100%;font-size:16px;padding:11px 12px;border-radius:8px;border:1px solid #333743;background:#15171c;color:#fff;-webkit-appearance:none;appearance:none}
+select{width:100%;font-size:16px;padding:11px 12px;border-radius:8px;border:1px solid #333743;background:#15171c;color:#fff}
+label{display:block}
+.lbl{font-size:13px;color:#9aa0ab;margin:16px 0 6px}
+.hint{font-size:12px;color:#7f8591;line-height:1.45;margin:6px 0 0}
+.err{color:#ff7b72}
+.loading{padding:40px 0;text-align:center;color:#9aa0ab}
+.muted{color:#9aa0ab}
+#login{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:30px 20px}
+.loginbox{max-width:420px;margin:0 auto}
+.logo{font-size:26px;font-weight:bold;margin:10px 0 2px}
+.logo span{color:#00a4dc}
+.sub{color:#9aa0ab;font-size:13px;margin:0 0 24px}
+#loginForm button{width:100%;margin-top:20px;padding:13px}
+#topbar{position:fixed;top:0;left:0;right:0;height:48px;background:rgba(13,14,18,.97);border-bottom:1px solid #23252d;padding:6px 8px;z-index:20;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#topbar button{background:transparent;color:#b9bec7;padding:8px 14px;margin-right:4px;font-size:14px}
+#topbar button.on{background:#1e2027;color:#fff}
+#content{padding:60px 14px 50px}
+.section-title{font-size:17px;font-weight:bold;margin:20px 0 10px}
+.row{white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:2px 0 8px}
+.card{width:148px;display:inline-block;vertical-align:top;white-space:normal;margin-right:10px;cursor:pointer}
+.card .poster{position:relative;width:100%;padding-top:150%;background:#191b21;border-radius:7px;overflow:hidden}
+.card .poster img{position:absolute;left:0;top:0;width:100%;height:100%}
+.card .ctitle{font-size:12px;line-height:1.3;color:#c5c9d1;margin-top:6px;max-height:32px;overflow:hidden}
+.card .dim{color:#8a909b}
+.card .seen{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.65);color:#7ee787;border-radius:10px;font-size:11px;padding:2px 6px}
+.card .pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
+.card .pbar i{display:block;height:100%;background:#00a4dc}
+.grid{margin:0 -6px}
+.grid .card{float:left;width:33.333%;padding:0 6px 16px;margin:0}
+.grid:after{content:"";display:block;clear:both}
+@media (min-width:900px){.grid .card{width:25%}}
+@media (min-width:1200px){.grid .card{width:20%}}
+.libs{margin:0 -5px}
+.libbtn{margin:0 5px 10px;padding:14px 18px;font-size:15px}
+.more{text-align:center;padding:10px 0 30px}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#0b0c10;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ovbar{position:-webkit-sticky;position:sticky;top:0;background:rgba(11,12,16,.96);padding:8px;z-index:2;border-bottom:1px solid #1d1f26}
+.ovbar button{background:#1e2027;padding:8px 14px}
+.detail{padding:16px 16px 40px;max-width:900px;margin:0 auto}
+.dposter{float:left;width:150px;margin:0 16px 12px 0}
+.dposter img{width:100%;border-radius:8px;background:#191b21}
+.dinfo h2{margin:0 0 6px;font-size:22px;line-height:1.2}
+.meta{color:#9aa0ab;font-size:13px;margin:2px 0}
+.big{display:block;width:100%;margin-top:16px;padding:14px;font-size:17px;font-weight:bold}
+.small{margin-top:10px;font-size:13px;padding:9px 12px;background:#1e2027}
+.overview{clear:both;padding-top:14px;font-size:14px;line-height:1.55;color:#c2c7d0}
+.eplist{margin:6px 0 20px;border-top:1px solid #1d1f26}
+.ep{display:block;padding:13px 4px;border-bottom:1px solid #1d1f26;cursor:pointer;font-size:14px}
+.ep:active{background:#15171c}
+.epcode{display:inline-block;width:64px;color:#00a4dc;font-weight:bold}
+.epseen{float:right;color:#7ee787}
+.panel{max-width:560px}
+.check{display:block;margin:18px 0 0;font-size:14px;line-height:1.4}
+.check input{margin-right:8px;vertical-align:middle}
+.rowbtns{margin-top:24px}
+.rowbtns button{margin-right:10px}
+.about{margin-top:30px;font-size:11px;color:#6d737e;line-height:1.6}
+#player{background:#000;overflow:hidden;-webkit-overflow-scrolling:auto}
+#video{position:absolute;top:0;left:0;display:block;width:100%;height:100%;background:#000}
+video::cue{color:#ff0;background:transparent!important;background-color:transparent!important;text-shadow:1px 1px 2px #000,-1px -1px 2px #000}
+video::-webkit-media-text-track-display{background:transparent!important}
+video::-webkit-media-text-track-display-backdrop{background-color:transparent!important}
+video::-webkit-media-text-track-container{background:transparent!important}
+.ptop{position:absolute;top:0;left:0;right:0;padding:8px;z-index:3;background:-webkit-linear-gradient(top,rgba(0,0,0,.85),rgba(0,0,0,0));background:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0));white-space:nowrap}
+.ptop button{background:rgba(0,0,0,.5);font-size:13px;padding:8px 12px;margin-right:6px}
+.ptitle{position:absolute;left:0;right:0;bottom:76px;text-align:center;font-size:14px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px #000;z-index:2;pointer-events:none;padding:0 20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#subOverlay{position:absolute;bottom:80px;left:0;right:0;text-align:center;pointer-events:none;z-index:5;padding:0 40px}
+#subOverlay span{display:inline;color:#ff0;font-size:22px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;text-shadow:1px 1px 2px #000,-1px -1px 2px #000;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:4px;line-height:1.5;-webkit-box-decoration-break:clone}
+#toast{position:fixed;left:50%;bottom:26px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(30,32,39,.97);color:#fff;padding:11px 18px;border-radius:20px;font-size:14px;max-width:86%;text-align:center;z-index:100;opacity:0;pointer-events:none;-webkit-transition:opacity .2s;transition:opacity .2s}
+#toast.show{opacity:1}
+#toast.err{background:#8b1f1f}
+.booterr{position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#8b1f1f;color:#fff;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.4;white-space:pre-wrap}
+</style>
+</head>
+<body>
+
+<noscript>
+  <div class="booterr">JavaScript está desactivado. Actívalo en Ajustes → Safari → Avanzado → JavaScript.</div>
+</noscript>
+<div id="bootError" class="booterr hidden"></div>
+<script>
+window.onerror = function (msg, src, line, col) {
+  var d = document.getElementById('bootError');
+  if (d) {
+    d.className = 'booterr';
+    d.textContent = 'Error: ' + msg + (line ? ' (línea ' + line + ')' : '');
+  }
+};
+</script>
+
+<div id="login">
+  <div class="loginbox">
+    <div class="logo">Jellyfin <span>iPad 3</span></div>
+    <p class="sub">Reproductor ligero · H.264/AAC · HLS nativo</p>
+    <form id="loginForm" action="javascript:void(0)">
+      <label class="lbl" for="inServer">Servidor (HTTPS)</label>
+      <input id="inServer" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://jellyfin.example.com">
+      <label class="lbl" for="inUser">Usuario</label>
+      <input id="inUser" type="text" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label class="lbl" for="inPass">Contraseña</label>
+      <input id="inPass" type="password">
+      <button id="btnLogin" class="btn-primary" type="submit">Entrar</button>
+    </form>
+    <p id="loginMsg" class="err" style="margin-top:14px"></p>
+    <p class="hint">Si el certificado es autofirmado, instálalo y confíalo en el iPad (Ajustes → General → Perfiles). iOS 8.4 necesita TLS 1.2 habilitado en el servidor.</p>
+    <p class="hint" style="margin-top:18px">Cliente v9 · subtítulos superpuestos (overlay HTML) + conversión de respaldo</p>
+  </div>
+</div>
+
+<div id="main" class="hidden">
+  <div id="topbar">
+    <button id="btnHome" class="on">Inicio</button>
+    <button id="btnSearch">Buscar</button>
+    <button id="btnSettings">Ajustes</button>
+  </div>
+  <div id="content"></div>
+</div>
+
+<div id="detail" class="overlay hidden"></div>
+
+<div id="player" class="overlay hidden">
+  <video id="video" controls playsinline webkit-playsinline preload="metadata"></video>
+  <div class="ptop">
+    <button id="btnClosePlayer">✕ Cerrar</button>
+    <button id="btnCompat">Forzar conversión</button>
+  </div>
+  <div id="playerTitle" class="ptitle"></div>
+  <div id="subOverlay" class="hidden"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PREF_KEY = 'jellyfin_ipad3_v1';
+  var DEFAULT_SERVER = 'https://jellyfin.example.com';
+
+  var state = {
+    server: '',
+    token: '',
+    userId: '',
+    userName: '',
+    deviceId: '',
+    quality: 'high',
+    forceTranscode: false,
+    apiStyle: 'legacy',
+    serverVersion: ''
+  };
+
+  var QUALITY = {
+    original: { label: 'Original (sin límite de bitrate)', br: 40000000 },
+    high:     { label: 'Alta (12 Mbps)',                   br: 12000000 },
+    medium:   { label: 'Media (8 Mbps)',                   br: 8000000 },
+    low:      { label: 'Baja (4 Mbps)',                    br: 4000000 },
+    mobile:   { label: 'Móvil (1,5 Mbps)',                 br: 1500000 }
+  };
+
+  var dom = {};
+  var currentItem = null;
+  var pstate = null;
+  var view = { kind: 'none' };
+  var toastTimer = null;
+  var playCache = {};
+  var subChoice = {};
+  var subCues = null;
+  var subLoadSeq = 0;
+  var nativeTrackUrl = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function qs(name) {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search || '');
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function enc(v) { return encodeURIComponent(v == null ? '' : String(v)); }
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function readPrefs() {
+    try {
+      var raw = localStorage.getItem(PREF_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in o) {
+          if (state.hasOwnProperty(k) && o[k] !== undefined && o[k] !== null) {
+            state[k] = o[k];
+          }
+        }
+      }
+    } catch (e) {}
+    if (!state.deviceId) {
+      var s = '';
+      for (var i = 0; i < 4; i++) {
+        s += Math.random().toString(16).slice(2, 10);
+      }
+      state.deviceId = 'ipad3-' + s;
+    }
+  }
+
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function toast(msg, isError) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.className = 'show' + (isError ? ' err' : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 4000);
+  }
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    if (h > 0) return h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function fmtMins(ticks) {
+    var min = Math.round((ticks || 0) / 600000000);
+    var h = Math.floor(min / 60);
+    var m = min % 60;
+    return h > 0 ? h + ' h ' + m + ' min' : m + ' min';
+  }
+
+  function episodeCode(item) {
+    var s = '';
+    if (item.ParentIndexNumber != null) s += 'T' + item.ParentIndexNumber;
+    if (item.IndexNumber != null) s += 'E' + item.IndexNumber;
+    return s;
+  }
+
+  function nowTicks() { return Math.floor(new Date().getTime() * 10000); }
+
+  function newSessionId() {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += Math.random().toString(16).slice(2, 10);
+    return s;
+  }
+
+  /* ---------------------------------------------------------------- API */
+
+  function authHeader() {
+    return 'MediaBrowser Client="Jellyfin iPad 3", Device="iPad", DeviceId="' +
+      state.deviceId + '", Version="1.0.0", Token="' + state.token + '"';
+  }
+
+  function api(method, path, body, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open(method, state.server + path, true);
+    xhr.setRequestHeader('Authorization', authHeader());
+    xhr.setRequestHeader('X-Emby-Authorization', authHeader());
+    xhr.setRequestHeader('X-Emby-Token', state.token);
+    if (body !== null && body !== undefined) {
+      xhr.setRequestHeader('Content-Type', 'application/json');
+    }
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 401) {
+        if (state.token) {
+          clearAuth();
+          hideOverlays();
+          showLogin();
+          toast('La sesión ha caducado', true);
+        }
+        if (cb) cb({ status: 401, auth: true });
+        return;
+      }
+      var data = null;
+      if (xhr.responseText) {
+        try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
+      }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (cb) cb(null, data);
+      } else if (cb) {
+        cb({ status: xhr.status, message: (data && data.Message) || xhr.responseText || '' });
+      }
+    };
+    xhr.send(body === null || body === undefined ? null : JSON.stringify(body));
+  }
+
+  function apiGet(path, cb) { api('GET', path, null, cb); }
+  function apiPost(path, body, cb) { api('POST', path, body || {}, cb); }
+
+  /* --------------------------------------------------------------- Auth */
+
+  function clearAuth() {
+    state.token = '';
+    state.userId = '';
+    state.userName = '';
+    savePrefs();
+  }
+
+  function detectApi(server, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', server + '/System/Info/Public', true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      var style = 'legacy';
+      var version = '';
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          var d = JSON.parse(xhr.responseText);
+          version = d.Version || '';
+          var major = parseInt(String(version).split('.')[0], 10);
+          if (!isNaN(major) && major >= 12) style = 'v12';
+        } catch (e) {}
+      }
+      cb(style, version);
+    };
+    xhr.send();
+  }
+
+  function doLogin() {
+    var server = $('inServer').value.replace(/^\s+|\s+$/g, '');
+    var user = $('inUser').value.replace(/^\s+|\s+$/g, '');
+    var pass = $('inPass').value;
+    var msg = $('loginMsg');
+
+    if (!server) { msg.textContent = 'Escribe la dirección del servidor.'; return; }
+    if (!/^https?:\/\//i.test(server)) server = 'https://' + server;
+    server = server.replace(/\/+$/, '');
+    if (!user) { msg.textContent = 'Escribe el usuario.'; return; }
+
+    msg.textContent = 'Conectando…';
+    $('btnLogin').disabled = true;
+
+    detectApi(server, function (style, version) {
+      authenticate(server, user, pass, style, version);
+    });
+  }
+
+  function authenticate(server, user, pass, style, version) {
+    var msg = $('loginMsg');
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', server + '/Users/AuthenticateByName', true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.setRequestHeader('Authorization',
+      'MediaBrowser Client="Jellyfin iPad 3", Device="iPad", DeviceId="' +
+      state.deviceId + '", Version="1.0.0"');
+    xhr.setRequestHeader('X-Emby-Authorization',
+      'MediaBrowser Client="Jellyfin iPad 3", Device="iPad", DeviceId="' +
+      state.deviceId + '", Version="1.0.0"');
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      $('btnLogin').disabled = false;
+
+      if (xhr.status >= 200 && xhr.status < 300) {
+        var data = null;
+        try { data = JSON.parse(xhr.responseText); } catch (e) {}
+        if (!data || !data.AccessToken || !data.User) {
+          msg.textContent = 'Respuesta inesperada del servidor. ¿Es Jellyfin?';
+          return;
+        }
+        state.server = server;
+        state.token = data.AccessToken;
+        state.userId = data.User.Id;
+        state.userName = data.User.Name || user;
+        state.apiStyle = style;
+        state.serverVersion = version;
+        playCache = {};
+        subChoice = {};
+        savePrefs();
+        $('inPass').value = '';
+        msg.textContent = '';
+        showApp();
+      } else if (xhr.status === 401) {
+        msg.textContent = 'Usuario o contraseña incorrectos.';
+      } else if (xhr.status === 0) {
+        msg.textContent = 'No se pudo conectar. Revisa la URL, el HTTPS y el certificado.';
+      } else {
+        msg.textContent = 'Error ' + xhr.status + '. Revisa la URL del servidor.';
+      }
+    };
+
+    xhr.send(JSON.stringify({ Username: user, Pw: pass }));
+  }
+
+  function logout() {
+    hideOverlays();
+    clearAuth();
+    playCache = {};
+    subChoice = {};
+    showLogin();
+    toast('Sesión cerrada');
+  }
+
+  /* ---------------------------------------------------------- Navigation */
+
+  function setActive(name) {
+    var ids = ['btnHome', 'btnSearch', 'btnSettings'];
+    var keys = ['home', 'search', 'settings'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = $(ids[i]);
+      if (b) b.className = (keys[i] === name) ? 'on' : '';
+    }
+  }
+
+  function showLogin() {
+    dom.main.className = 'hidden';
+    dom.login.className = '';
+    if (state.server) {
+      $('inServer').value = state.server;
+    } else if (!$('inServer').value) {
+      $('inServer').value = guessServer();
+    }
+    $('inUser').value = state.userName || '';
+    $('loginMsg').textContent = '';
+    $('btnLogin').disabled = false;
+  }
+
+  function showApp() {
+    dom.login.className = 'hidden';
+    dom.main.className = '';
+    loadHome();
+  }
+
+  function guessServer() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      var p = location.pathname || '';
+      var i = p.indexOf('/web/');
+      if (i >= 0) return location.protocol + '//' + location.host + p.substring(0, i);
+    }
+    return DEFAULT_SERVER;
+  }
+
+  function pViews() {
+    return state.apiStyle === 'v12'
+      ? '/UserViews?userId=' + enc(state.userId)
+      : '/Users/' + state.userId + '/Views';
+  }
+
+  function pResume(q) {
+    return state.apiStyle === 'v12'
+      ? '/UserItems/Resume?userId=' + enc(state.userId) + '&' + q
+      : '/Users/' + state.userId + '/Items/Resume?' + q;
+  }
+
+  function pLatest(parentId, q) {
+    return state.apiStyle === 'v12'
+      ? '/Items/Latest?userId=' + enc(state.userId) + '&parentId=' + enc(parentId) + '&' + q
+      : '/Users/' + state.userId + '/Items/Latest?ParentId=' + enc(parentId) + '&' + q;
+  }
+
+  function pItems(q) {
+    return state.apiStyle === 'v12'
+      ? '/Items?userId=' + enc(state.userId) + '&' + q
+      : '/Users/' + state.userId + '/Items?' + q;
+  }
+
+  function pItem(id) {
+    return state.apiStyle === 'v12'
+      ? '/Items/' + id + '?userId=' + enc(state.userId) +
+        '&Fields=MediaSources,UserData,Overview,SeriesPrimaryImageTag'
+      : '/Users/' + state.userId + '/Items/' + id +
+        '?Fields=MediaSources,UserData,Overview,SeriesPrimaryImageTag';
+  }
+
+  function pPlayed(id) {
+    return state.apiStyle === 'v12'
+      ? '/UserPlayedItems/' + id + '?userId=' + enc(state.userId)
+      : '/Users/' + state.userId + '/PlayedItems/' + id;
+  }
+
+  /* --------------------------------------------------------------- Home */
+
+  function loadHome() {
+    view = { kind: 'home' };
+    setActive('home');
+    var c = dom.content;
+    c.innerHTML = '<div class="loading">Cargando bibliotecas…</div>';
+
+    apiGet(pViews(), function (err, res) {
+      if (view.kind !== 'home') return;
+      if (err || !res || !res.Items) {
+        c.innerHTML = '<p class="err" style="padding:20px 0">No se pudieron cargar las bibliotecas.</p>';
+        return;
+      }
+      var libs = res.Items;
+      var html = '<div id="resumeWrap"></div><div class="section-title">Bibliotecas</div><div class="libs">';
+      for (var i = 0; i < libs.length; i++) {
+        html += '<button class="libbtn" data-id="' + esc(libs[i].Id) + '" data-name="' +
+          esc(libs[i].Name) + '">' + esc(libs[i].Name) + '</button>';
+      }
+      html += '</div><div id="latestWrap"></div>';
+      c.innerHTML = html;
+
+      var btns = c.getElementsByClassName('libbtn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].onclick = function () {
+          openLibrary(this.getAttribute('data-id'), this.getAttribute('data-name'));
+        };
+      }
+
+      loadResume();
+      loadLatest(libs);
+    });
+  }
+
+  function loadResume() {
+    apiGet(pResume('MediaTypes=Video&Limit=12' +
+      '&Fields=UserData,PrimaryImageAspectRatio,ProductionYear,SeriesPrimaryImageTag' +
+      '&ImageTypeLimit=1&EnableImageTypes=Primary&EnableUserData=true'), function (err, res) {
+      var wrap = $('resumeWrap');
+      if (!wrap) return;
+      if (err || !res || !res.Items || !res.Items.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = '<div class="section-title">Continuar viendo</div><div class="row">' +
+        cardsHtml(res.Items) + '</div>';
+      bindCards(wrap);
+    });
+  }
+
+  function loadLatest(libs) {
+    var pick = null;
+    for (var i = 0; i < libs.length; i++) {
+      if (libs[i].CollectionType === 'movies') { pick = libs[i]; break; }
+    }
+    if (!pick) pick = libs[0];
+    if (!pick) return;
+
+    apiGet(pLatest(pick.Id, 'Limit=14&IncludeItemTypes=Movie,Series,Video' +
+      '&Fields=UserData,PrimaryImageAspectRatio,ProductionYear,SeriesPrimaryImageTag' +
+      '&ImageTypeLimit=1&EnableImageTypes=Primary&EnableUserData=true'), function (err, items) {
+      var wrap = $('latestWrap');
+      if (!wrap || err || !items || !items.length) return;
+      wrap.innerHTML = '<div class="section-title">Últimas en ' + esc(pick.Name) +
+        '</div><div class="row">' + cardsHtml(items) + '</div>';
+      bindCards(wrap);
+    });
+  }
+
+  /* ------------------------------------------------------------ Library */
+
+  function openLibrary(id, name) {
+    view = { kind: 'lib', parentId: id, start: 0, total: 0, loading: false };
+    setActive('');
+    dom.content.innerHTML = '<div class="section-title">' + esc(name) +
+      '</div><div id="grid" class="grid"></div>' +
+      '<div id="more" class="more hidden"><button id="btnMore">Cargar más</button></div>';
+    $('btnMore').onclick = loadMore;
+    loadMore();
+  }
+
+  function showSearch() {
+    view = { kind: 'searchui' };
+    setActive('search');
+    dom.content.innerHTML = '<div class="section-title">Buscar</div>' +
+      '<form id="searchForm" action="javascript:void(0)">' +
+      '<input id="searchInput" type="search" placeholder="Título, serie, episodio…" autocapitalize="off" autocorrect="off">' +
+      '<div style="margin-top:10px"><button class="btn-primary" type="submit">Buscar</button></div>' +
+      '</form>' +
+      '<div id="grid" class="grid" style="margin-top:16px"></div>' +
+      '<div id="more" class="more hidden"><button id="btnMore">Cargar más</button></div>';
+    $('searchForm').onsubmit = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      startSearch();
+      return false;
+    };
+    $('btnMore').onclick = loadMore;
+    $('searchInput').focus();
+  }
+
+  function startSearch() {
+    var input = $('searchInput');
+    var term = input ? input.value.replace(/^\s+|\s+$/g, '') : '';
+    if (!term) return;
+    view = { kind: 'search', term: term, start: 0, total: 0, loading: false };
+    var grid = $('grid');
+    if (grid) grid.innerHTML = '';
+    var more = $('more');
+    if (more) more.className = 'more hidden';
+    loadMore();
+  }
+
+  function loadMore() {
+    var grid = $('grid');
+    if (!grid || view.loading) return;
+    if (view.kind !== 'lib' && view.kind !== 'search') return;
+
+    view.loading = true;
+    var v = view;
+    var fields = 'Fields=UserData,PrimaryImageAspectRatio,ProductionYear,SeriesPrimaryImageTag' +
+      '&ImageTypeLimit=1&EnableImageTypes=Primary&EnableUserData=true';
+    var path;
+
+    if (v.kind === 'lib') {
+      path = pItems('ParentId=' + enc(v.parentId) +
+        '&IncludeItemTypes=Movie,Series,Video&Recursive=true&SortBy=SortName&SortOrder=Ascending' +
+        '&Limit=48&StartIndex=' + v.start + '&' + fields);
+    } else {
+      path = pItems('SearchTerm=' + enc(v.term) +
+        '&IncludeItemTypes=Movie,Series,Episode,Video&Recursive=true' +
+        '&Limit=48&StartIndex=' + v.start + '&' + fields);
+    }
+
+    apiGet(path, function (err, res) {
+      if (v !== view) return;
+      v.loading = false;
+      if (err) {
+        toast('Error al cargar (' + (err.status || 'red') + ')', true);
+        return;
+      }
+      var items = (res && res.Items) || [];
+      var total = (res && res.TotalRecordCount) || 0;
+      v.total = total;
+      v.start += items.length;
+
+      if (items.length) {
+        var frag = document.createElement('div');
+        frag.innerHTML = cardsHtml(items);
+        var nodes = frag.getElementsByClassName('card');
+        while (nodes.length) grid.appendChild(nodes[0]);
+        bindCards(grid);
+      } else if (v.start === 0) {
+        grid.innerHTML = '<p class="muted" style="padding:20px 6px">No se encontraron títulos.</p>';
+      }
+
+      var more = $('more');
+      if (more) more.className = (v.start < total) ? 'more' : 'more hidden';
+    });
+  }
+
+  /* -------------------------------------------------------------- Cards */
+
+  function imageUrl(item) {
+    var id = item.Id;
+    var tag = '';
+    if (item.ImageTags && item.ImageTags.Primary) {
+      tag = item.ImageTags.Primary;
+    } else if (item.SeriesId && item.SeriesPrimaryImageTag) {
+      id = item.SeriesId;
+      tag = item.SeriesPrimaryImageTag;
+    } else {
+      return '';
+    }
+    return state.server + '/Items/' + id + '/Images/Primary?maxWidth=300&maxHeight=450&quality=80' +
+      '&tag=' + enc(tag) + '&ApiKey=' + enc(state.token);
+  }
+
+  function cardHtml(item) {
+    var u = item.UserData || {};
+    var src = imageUrl(item);
+    var img = src ? '<img src="' + esc(src) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '';
+    var pct = 0;
+    if (u.PlaybackPositionTicks && item.RunTimeTicks) {
+      pct = Math.round((u.PlaybackPositionTicks / item.RunTimeTicks) * 100);
+    }
+    if (pct > 99 || pct < 0) pct = 0;
+    var bar = pct > 0 ? '<div class="pbar"><i style="width:' + pct + '%"></i></div>' : '';
+    var seen = u.Played ? '<div class="seen">✓</div>' : '';
+    var title = esc(item.Name || '');
+    if (item.Type === 'Episode' && item.SeriesName) {
+      title = esc(item.SeriesName) + '<span class="dim"> · ' + esc(episodeCode(item)) + '</span>';
+    }
+    return '<div class="card" data-id="' + esc(item.Id) + '">' +
+      '<div class="poster">' + img + seen + bar + '</div>' +
+      '<div class="ctitle">' + title + '</div></div>';
+  }
+
+  function cardsHtml(items) {
+    var h = '';
+    for (var i = 0; i < items.length; i++) h += cardHtml(items[i]);
+    return h;
+  }
+
+  function bindCards(root) {
+    var nodes = root.getElementsByClassName('card');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].onclick = function () {
+        openDetail(this.getAttribute('data-id'));
+      };
+    }
+  }
+
+  /* ------------------------------------------------------------- Detail */
+
+  function openDetail(id) {
+    dom.detail.className = 'overlay';
+    dom.detail.innerHTML = '<div class="ovbar"><button id="btnBack">‹ Volver</button></div>' +
+      '<div class="loading">Cargando…</div>';
+    $('btnBack').onclick = closeDetail;
+
+    apiGet(pItem(id), function (err, item) {
+      if (err) {
+        toast('No se pudo abrir el título', true);
+        return;
+      }
+      currentItem = item;
+      renderDetail(item);
+      if (item.Type !== 'Series' && item.Type !== 'Season') {
+        preparePlayback(item, !!state.forceTranscode, function (plan, err, subs) {
+          if (currentItem && currentItem.Id === item.Id) renderSubtitleSelector(item, subs);
+        });
+      }
+    });
+  }
+
+  function closeDetail() {
+    dom.detail.className = 'overlay hidden';
+    dom.detail.innerHTML = '';
+    currentItem = null;
+  }
+
+  function renderDetail(item) {
+    var canPlay = item.Type !== 'Series' && item.Type !== 'Season';
+    var u = item.UserData || {};
+    var resumeSec = u.PlaybackPositionTicks ? Math.floor(u.PlaybackPositionTicks / 10000000) : 0;
+    if (item.RunTimeTicks) {
+      var dur = Math.floor(item.RunTimeTicks / 10000000);
+      if (resumeSec > dur - 30) resumeSec = 0;
+    }
+    var playLabel = resumeSec > 20 ? '▶ Reanudar en ' + fmtClock(resumeSec) : '▶ Reproducir';
+    var meta = [];
+    if (item.ProductionYear) meta.push(item.ProductionYear);
+    if (item.RunTimeTicks) meta.push(fmtMins(item.RunTimeTicks));
+    if (item.OfficialRating) meta.push(item.OfficialRating);
+    var src = imageUrl(item);
+
+    var html = '<div class="ovbar"><button id="btnBack">‹ Volver</button></div><div class="detail">';
+    html += '<div class="dposter">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') + '</div>';
+    html += '<div class="dinfo"><h2>' + esc(item.Name || '') + '</h2>';
+    html += '<p class="meta">' + esc(meta.join(' · ')) + '</p>';
+    if (canPlay) {
+      html += '<button id="btnPlay" class="btn-primary big">' + playLabel + '</button>';
+      html += '<button id="btnSeen" class="small">' +
+        (u.Played ? 'Marcar como no vista' : 'Marcar como vista') + '</button>';
+      html += '<button id="btnForce" class="small">Forzar conversión</button>';
+      html += '<p class="hint">Si la reproducción normal falla, el servidor lo recodifica por completo.</p>';
+      html += '<div id="subWrap"></div>';
+    }
+    html += '</div>';
+    if (item.Overview) {
+      html += '<div class="overview">' + esc(item.Overview).replace(/\n/g, '<br>') + '</div>';
+    }
+    if (item.Type === 'Series') {
+      html += '<div class="section-title">Episodios</div>' +
+        '<div id="epList" class="eplist"><div class="loading">Cargando episodios…</div></div>';
+    }
+    html += '</div>';
+
+    dom.detail.innerHTML = html;
+    dom.detail.scrollTop = 0;
+    $('btnBack').onclick = closeDetail;
+    if (canPlay) {
+      $('btnPlay').onclick = playCurrent;
+      $('btnSeen').onclick = togglePlayed;
+      $('btnForce').onclick = forcePlayCurrent;
+      var cached = playCache[cacheKey(item.Id, !!state.forceTranscode)];
+      if (cached && cached.ready && cached.subs) renderSubtitleSelector(item, cached.subs);
+    }
+    if (item.Type === 'Series') loadEpisodes(item);
+  }
+
+  function renderSubtitleSelector(item, subs) {
+    var wrap = $('subWrap');
+    if (!wrap) return;
+    if (!subs || !subs.length) { wrap.innerHTML = ''; return; }
+
+    var chosen = chosenSubIndex(item, subs);
+    var h = '<label class="lbl" for="subSelect">Subtítulos</label><select id="subSelect">';
+    h += '<option value="-1"' + (chosen === -1 ? ' selected' : '') + '>Desactivados</option>';
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i];
+      var label = s.title || s.language || ('Subtítulo ' + s.index);
+      h += '<option value="' + s.index + '"' + (chosen === s.index ? ' selected' : '') +
+        '>' + esc(label) + '</option>';
+    }
+    h += '</select><p class="hint">Se aplican al reproducir. Los subtítulos se muestran como texto superpuesto (overlay) sin recodificar el vídeo.</p>';
+    wrap.innerHTML = h;
+
+    $('subSelect').onchange = function () {
+      var v = parseInt(this.value, 10);
+      if (isNaN(v)) v = -1;
+      /* Los subtítulos son overlay local: no invalidar ni repetir PlaybackInfo */
+      subChoice[item.Id] = v;
+      subCues = null;
+      /* iOS 8: quitar el foco evita el scroll automático de la vista al cerrar el selector */
+      try { this.blur(); } catch (e) {}
+    };
+  }
+
+  function loadEpisodes(series) {
+    apiGet('/Shows/' + series.Id + '/Episodes?UserId=' + state.userId +
+      '&Fields=UserData,SeriesPrimaryImageTag&EnableImages=true&ImageTypeLimit=1&EnableImageTypes=Primary&Limit=500',
+      function (err, res) {
+        var box = $('epList');
+        if (!box) return;
+        if (err || !res || !res.Items || !res.Items.length) {
+          box.innerHTML = '<p class="hint" style="padding:12px 0">No hay episodios.</p>';
+          return;
+        }
+        var h = '';
+        for (var i = 0; i < res.Items.length; i++) {
+          var ep = res.Items[i];
+          var u = ep.UserData || {};
+          h += '<div class="ep" data-id="' + esc(ep.Id) + '"><span class="epcode">' +
+            esc(episodeCode(ep)) + '</span>' + esc(ep.Name || '') +
+            (u.Played ? '<span class="epseen">✓</span>' : '') + '</div>';
+        }
+        box.innerHTML = h;
+        var rows = box.getElementsByClassName('ep');
+        for (var j = 0; j < rows.length; j++) {
+          rows[j].onclick = function () {
+            openDetail(this.getAttribute('data-id'));
+          };
+        }
+      });
+  }
+
+  function togglePlayed() {
+    if (!currentItem) return;
+    var played = !!(currentItem.UserData && currentItem.UserData.Played);
+    api(played ? 'DELETE' : 'POST', pPlayed(currentItem.Id),
+      played ? null : {}, function (err) {
+        if (err) { toast('No se pudo actualizar', true); return; }
+        currentItem.UserData = currentItem.UserData || {};
+        currentItem.UserData.Played = !played;
+        renderDetail(currentItem);
+        toast(played ? 'Marcada como no vista' : 'Marcada como vista');
+      });
+  }
+
+  /* ------------------------------------------------------------ Playback */
+
+  function getQualityBitrate() {
+    var q = QUALITY[state.quality];
+    return (q && q.br) || 8000000;
+  }
+
+  function deviceProfile() {
+    var br = getQualityBitrate();
+    return {
+      Name: 'Jellyfin iPad 3 (iOS 8)',
+      MaxStreamingBitrate: br,
+      MaxStaticBitrate: 25000000,
+      MusicStreamingTranscodingBitrate: 192000,
+      DirectPlayProfiles: [
+        { Container: 'mp4,m4v,mov', Type: 'Video', VideoCodec: 'h264', AudioCodec: 'aac,mp3' }
+      ],
+      TranscodingProfiles: [
+        { Container: 'ts', Type: 'Video', VideoCodec: 'h264', AudioCodec: 'aac', Protocol: 'hls',
+          Context: 'Streaming', MaxAudioChannels: '2', MinSegments: 2, BreakOnNonKeyFrames: false,
+          EnableAudioVbrEncoding: true, EnableSubtitlesInManifest: false },
+        { Container: 'ts', Type: 'Video', VideoCodec: 'h264', AudioCodec: 'aac', Protocol: 'hls',
+          Context: 'Static', MaxAudioChannels: '2', MinSegments: 2, EnableSubtitlesInManifest: false }
+      ],
+      ContainerProfiles: [],
+      CodecProfiles: [
+        { Type: 'Video', Codec: 'h264', Conditions: [
+          { Condition: 'EqualsAny', Property: 'VideoProfile', Value: 'high|main|baseline|constrained baseline', IsRequired: false },
+          { Condition: 'LessThanEqual', Property: 'VideoLevel', Value: '41', IsRequired: false },
+          { Condition: 'LessThanEqual', Property: 'Width', Value: '1920', IsRequired: false },
+          { Condition: 'LessThanEqual', Property: 'Height', Value: '1080', IsRequired: false },
+          { Condition: 'LessThanEqual', Property: 'VideoBitDepth', Value: '8', IsRequired: false },
+          { Condition: 'NotEquals', Property: 'IsInterlaced', Value: 'true', IsRequired: false },
+          { Condition: 'NotEquals', Property: 'IsAnamorphic', Value: 'true', IsRequired: false }
+        ] },
+        { Type: 'VideoAudio', Conditions: [
+          { Condition: 'LessThanEqual', Property: 'AudioChannels', Value: '2', IsRequired: false }
+        ] }
+      ],
+      SubtitleProfiles: [
+        { Format: 'vtt', Method: 'Drop' }
+      ]
+    };
+  }
+
+  function resolveUrl(u) {
+    u = String(u || '');
+    var mAbs = /^https?:\/\/[^\/]+(\/.*)$/i.exec(u);
+    if (mAbs) {
+      var urlHost = u.replace(/^https?:\/\//i, '').split('/')[0].toLowerCase();
+      if (urlHost === String(location.host).toLowerCase()) {
+        return location.protocol + '//' + location.host + mAbs[1];
+      }
+      u = mAbs[1];
+    }
+    if (u.charAt(0) !== '/') u = '/' + u;
+    var basePath = '';
+    var m = /^https?:\/\/[^\/]+(\/.*)?$/i.exec(state.server);
+    if (m && m[1] && m[1] !== '/') basePath = m[1].replace(/\/+$/, '');
+    if (basePath && u.indexOf(basePath + '/') === 0) {
+      return state.server.replace(/\/+$/, '') + u.substring(basePath.length);
+    }
+    return state.server + u;
+  }
+
+  function withToken(u) {
+    if (/[?&](ApiKey|api_key)=/i.test(u)) return u;
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'ApiKey=' + enc(state.token);
+  }
+
+  function parseQuery(url) {
+    var hash = '';
+    var h = url.indexOf('#');
+    if (h >= 0) { hash = url.substring(h); url = url.substring(0, h); }
+    var base = url;
+    var query = '';
+    var q = url.indexOf('?');
+    if (q >= 0) { base = url.substring(0, q); query = url.substring(q + 1); }
+    var pairs = [];
+    if (query) {
+      var parts = query.split('&');
+      for (var i = 0; i < parts.length; i++) {
+        if (!parts[i]) continue;
+        var eq = parts[i].indexOf('=');
+        if (eq >= 0) pairs.push([parts[i].substring(0, eq), parts[i].substring(eq + 1)]);
+        else pairs.push([parts[i], '']);
+      }
+    }
+    return { base: base, pairs: pairs, hash: hash };
+  }
+
+  function buildQuery(q) {
+    var out = [];
+    for (var i = 0; i < q.pairs.length; i++) out.push(q.pairs[i][0] + '=' + q.pairs[i][1]);
+    return q.base + (out.length ? '?' + out.join('&') : '') + q.hash;
+  }
+
+  function removeParam(q, name) {
+    var lname = name.toLowerCase();
+    var out = [];
+    for (var i = 0; i < q.pairs.length; i++) {
+      if (q.pairs[i][0].toLowerCase() !== lname) out.push(q.pairs[i]);
+    }
+    q.pairs = out;
+  }
+
+  function setParam(q, name, value) {
+    removeParam(q, name);
+    q.pairs.push([name, encodeURIComponent(String(value))]);
+  }
+
+  function stripSubtitleParams(url) {
+    var q = parseQuery(url);
+    removeParam(q, 'SubtitleStreamIndex');
+    removeParam(q, 'SubtitleMethod');
+    removeParam(q, 'EnableSubtitlesInManifest');
+    return buildQuery(q);
+  }
+
+  function textSubtitles(info) {
+    var out = [];
+    var ms = info && info.MediaSources && info.MediaSources[0];
+    if (!ms) return out;
+    var arr = ms.MediaStreams || [];
+    var re = /^(subrip|srt|ass|ssa|mov_text|webvtt|vtt|text|ttml|dfxp|sami|smi|microdvd|mpl2|pjs|jacosub|realtext|subviewer|subviewer1|vplayer)$/i;
+    for (var i = 0; i < arr.length; i++) {
+      var s = arr[i];
+      if (s.Type !== 'Subtitle') continue;
+      if (!re.test(String(s.Codec || ''))) continue;
+      out.push({
+        index: s.Index,
+        language: String(s.Language || ''),
+        title: s.DisplayTitle || s.Language || ('Subtítulo ' + s.Index),
+        isDefault: !!s.IsDefault,
+        isForced: !!s.IsForced
+      });
+    }
+    return out;
+  }
+
+  function parseSrt(text) {
+    var cues = [];
+    if (!text) return cues;
+    var blocks = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split(/\n\n+/);
+    for (var i = 0; i < blocks.length; i++) {
+      var block = blocks[i].replace(/^\s+|\s+$/g, '');
+      if (!block) continue;
+      var lines = block.split('\n');
+      if (lines.length < 2) continue;
+      var timeLine = lines[1];
+      var m = /(\d+):(\d+):(\d+)[.,](\d+)\s*-->\s*(\d+):(\d+):(\d+)[.,](\d+)/.exec(timeLine);
+      if (!m) continue;
+      var start = parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 +
+        parseInt(m[3], 10) + parseInt(m[4], 10) / 1000;
+      var end = parseInt(m[5], 10) * 3600 + parseInt(m[6], 10) * 60 +
+        parseInt(m[7], 10) + parseInt(m[8], 10) / 1000;
+      var cueText = lines.slice(2).join('\n').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      cues.push({ start: start, end: end, text: cueText });
+    }
+    return cues;
+  }
+
+  function vttTime(sec) {
+    var ms = Math.max(0, Math.round(sec * 1000));
+    var h = Math.floor(ms / 3600000); ms -= h * 3600000;
+    var m = Math.floor(ms / 60000); ms -= m * 60000;
+    var s = Math.floor(ms / 1000); ms -= s * 1000;
+    var pad = function (n, w) { var x = String(n); while (x.length < w) x = '0' + x; return x; };
+    return pad(h, 2) + ':' + pad(m, 2) + ':' + pad(s, 2) + '.' + pad(ms, 3);
+  }
+
+  function cuesToVtt(cues) {
+    var out = 'WEBVTT\n\n';
+    for (var i = 0; i < cues.length; i++) {
+      var c = cues[i];
+      var text = String(c.text || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out += (i + 1) + '\n' + vttTime(c.start) + ' --> ' + vttTime(c.end) + '\n' + text + '\n\n';
+    }
+    return out;
+  }
+
+  function setNativeTracksMode(v, mode) {
+    if (!v) return;
+    try {
+      var tts = v.textTracks;
+      if (!tts) return;
+      for (var i = 0; i < tts.length; i++) tts[i].mode = mode;
+    } catch (e) {}
+  }
+
+  function removeNativeTracks(v) {
+    if (v) {
+      try {
+        var tracks = v.getElementsByTagName('track');
+        while (tracks.length) v.removeChild(tracks[0]);
+      } catch (e) {}
+    }
+    if (nativeTrackUrl) {
+      var U = window.URL || window.webkitURL;
+      if (U && U.revokeObjectURL) {
+        try { U.revokeObjectURL(nativeTrackUrl); } catch (e2) {}
+      }
+      nativeTrackUrl = null;
+    }
+  }
+
+  function attachNativeTrack(v, cues) {
+    removeNativeTracks(v);
+    if (!v || !cues || !cues.length) return;
+    var vtt = cuesToVtt(cues);
+    var U = window.URL || window.webkitURL;
+    var url = '';
+    try {
+      if (U && U.createObjectURL && window.Blob) {
+        url = U.createObjectURL(new Blob([vtt], { type: 'text/vtt' }));
+        nativeTrackUrl = url;
+      }
+    } catch (e) {}
+    if (!url) {
+      try { url = 'data:text/vtt;charset=utf-8,' + encodeURIComponent(vtt); } catch (e2) { return; }
+    }
+    try {
+      var tr = document.createElement('track');
+      tr.kind = 'subtitles';
+      tr.label = 'Subtítulos';
+      tr.srclang = 'es';
+      tr.setAttribute('default', 'default');
+      tr.src = url;
+      v.appendChild(tr);
+      if (tr.track) tr.track.mode = v.webkitDisplayingFullscreen ? 'showing' : 'hidden';
+      if (tr.addEventListener) {
+        tr.addEventListener('load', function () {
+          setNativeTracksMode(v, v.webkitDisplayingFullscreen ? 'showing' : 'hidden');
+        }, false);
+      }
+    } catch (e3) {}
+  }
+
+  function chosenSubIndex(item, subs) {
+    if (!subs || !subs.length) return -1;
+    if (subChoice.hasOwnProperty(item.Id)) return subChoice[item.Id];
+    /* por defecto sin subtítulos; el usuario los elige explícitamente */
+    return -1;
+  }
+
+  function applySubtitles(plan, index, burn) {
+    /* Los subtítulos se muestran mediante overlay HTML; nunca se pasan
+       SubtitleStreamIndex ni SubtitleMethod al servidor */
+    if (!plan || !plan.baseUrl) return plan;
+    var q = parseQuery(plan.baseUrl);
+    removeParam(q, 'SubtitleStreamIndex');
+    removeParam(q, 'SubtitleMethod');
+    removeParam(q, 'EnableSubtitlesInManifest');
+    return {
+      mode: plan.mode,
+      method: plan.method,
+      msid: plan.msid,
+      psid: plan.psid,
+      url: buildQuery(q),
+      baseUrl: plan.baseUrl,
+      force: plan.force,
+      burn: plan.burn
+    };
+  }
+
+  function cacheKey(id, force, hlsOnly) {
+    return id + (force ? ':force' : ':normal') + (hlsOnly ? ':hls' : '');
+  }
+
+  function planFromInfo(item, info) {
+    var sources = (info && info.MediaSources) || [];
+    var ms = sources.length ? sources[0] : null;
+    if (!ms) return null;
+    var psid = info.PlaySessionId || newSessionId();
+    var msid = ms.Id || item.Id;
+
+    if (ms.SupportsDirectPlay === true && /^(mp4|m4v|mov)$/i.test(String(ms.Container || ''))) {
+      var direct = state.server + '/Videos/' + item.Id + '/stream?static=true&MediaSourceId=' + enc(msid) +
+        '&DeviceId=' + enc(state.deviceId) + '&ApiKey=' + enc(state.token);
+      if (ms.ETag) direct += '&Tag=' + enc(ms.ETag);
+      return {
+        mode: 'direct',
+        method: 'DirectPlay',
+        msid: msid,
+        psid: psid,
+        url: direct
+      };
+    }
+
+    if (ms.TranscodingUrl) {
+      var base = stripSubtitleParams(withToken(resolveUrl(ms.TranscodingUrl)));
+      return {
+        mode: 'transcode',
+        method: ms.SupportsDirectStream ? 'DirectStream' : 'Transcode',
+        msid: msid,
+        psid: psid,
+        url: base,
+        baseUrl: base
+      };
+    }
+
+    return null;
+  }
+
+  function preparePlayback(item, force, cb, hlsOnly) {
+    cb = cb || function () {};
+    var key = cacheKey(item.Id, force, hlsOnly);
+    var c = playCache[key];
+
+    if (c && c.ready) { cb(c.plan, c.error, c.subs || []); return; }
+    if (c && c.pending) { c.cbs.push(cb); return; }
+
+    c = { ready: false, pending: true, cbs: [cb], plan: null, error: null, subs: [] };
+    playCache[key] = c;
+
+    var body = {
+      UserId: state.userId,
+      MaxStreamingBitrate: getQualityBitrate(),
+      MaxAudioChannels: 2,
+      DeviceProfile: deviceProfile(),
+      EnableDirectPlay: !force && !hlsOnly,
+      EnableDirectStream: !force,
+      EnableTranscoding: true,
+      AllowVideoStreamCopy: !force,
+      AllowAudioStreamCopy: !force,
+      AutoOpenLiveStream: false
+    };
+
+    apiPost('/Items/' + item.Id + '/PlaybackInfo?userId=' + enc(state.userId), body, function (err, res) {
+      c.pending = false;
+      c.ready = true;
+
+      if (err || !res || !res.MediaSources || !res.MediaSources.length) {
+        c.error = err || 'sin fuentes';
+      } else {
+        c.subs = textSubtitles(res);
+        c.plan = planFromInfo(item, res);
+        if (c.plan) {
+          c.plan.force = force;
+          c.plan.burn = false;
+        } else {
+          c.error = res.ErrorCode ? String(res.ErrorCode) : 'incompatible';
+        }
+      }
+
+      if (!c.plan && !force && !(err && err.auth)) {
+        var fallbackCbs = c.cbs;
+        c.cbs = [];
+        preparePlayback(item, true, function (p2, e2, s2) {
+          c.plan = p2;
+          c.error = e2;
+          c.subs = s2 || [];
+          if (c.plan) c.plan.burn = true;
+          for (var j = 0; j < fallbackCbs.length; j++) fallbackCbs[j](c.plan, c.error, c.subs);
+        });
+        return;
+      }
+
+      var cbs = c.cbs;
+      c.cbs = [];
+      for (var i = 0; i < cbs.length; i++) cbs[i](c.plan, c.error, c.subs);
+    });
+  }
+
+  function fetchAndPlayWithSubtitles(item, plan, subIndex, startSec) {
+    subCues = null;
+    /* Arrancar el vídeo ya, dentro del gesto del usuario; el SRT se carga en paralelo */
+    startPlayback(item, plan, startSec);
+    var seq = subLoadSeq;
+
+    var msid = plan.msid || '';
+    var subUrl = state.server + '/Videos/' + item.Id + '/' + msid +
+      '/Subtitles/' + subIndex + '/Stream.srt?ApiKey=' + enc(state.token);
+    var finished = false;
+
+    var onSubtitleError = function () {
+      if (seq === subLoadSeq && pstate && pstate.item && pstate.item.Id === item.Id) {
+        toast('Subtítulos no disponibles', true);
+      }
+    };
+
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', subUrl, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4 || finished) return;
+        finished = true;
+        if (seq !== subLoadSeq || !pstate || !pstate.item || pstate.item.Id !== item.Id) return;
+        if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText) {
+          var cues = parseSrt(xhr.responseText);
+          if (cues.length) {
+            subCues = cues;
+            updateSubOverlay((dom.video && dom.video.currentTime) || 0);
+            attachNativeTrack(dom.video, cues);
+          } else {
+            onSubtitleError();
+          }
+        } else {
+          onSubtitleError();
+        }
+      };
+      xhr.onerror = function () {
+        if (finished) return;
+        finished = true;
+        onSubtitleError();
+      };
+      xhr.ontimeout = function () {
+        if (finished) return;
+        finished = true;
+        onSubtitleError();
+      };
+      xhr.timeout = 10000;
+      xhr.send();
+    } catch (e) {
+      onSubtitleError();
+    }
+  }
+
+  function startPreparedPlayback(item, plan, subs, startSec) {
+    var subIndex = chosenSubIndex(item, subs);
+    if (subIndex >= 0) {
+      /* Subtítulos por overlay HTML (no burn-in).
+         Funciona con cualquier tipo de plan (direct o transcode). */
+      fetchAndPlayWithSubtitles(item, plan, subIndex, startSec);
+      return;
+    }
+    subCues = null;
+    startPlayback(item, applySubtitles(plan, -1), startSec);
+  }
+
+  function playCurrent() {
+    if (!currentItem) return;
+    var item = currentItem;
+    var force = !!state.forceTranscode;
+
+    toast('Preparando…');
+    preparePlayback(item, force, function (plan, err, subs) {
+      if (!plan) {
+        toast('El servidor no puede convertir este archivo. Prueba «Forzar conversión».', true);
+        return;
+      }
+      startPreparedPlayback(item, plan, subs);
+    });
+  }
+
+  function forcePlayCurrent() {
+    if (!currentItem) return;
+    var item = currentItem;
+    toast('Preparando conversión completa…');
+    preparePlayback(item, true, function (plan, err, subs) {
+      if (!plan) { toast('El servidor no puede convertir este vídeo', true); return; }
+      var si = chosenSubIndex(item, subs);
+      if (si >= 0) {
+        fetchAndPlayWithSubtitles(item, plan, si);
+      } else {
+        subCues = null;
+        startPlayback(item, applySubtitles(plan, -1));
+      }
+    });
+  }
+
+  function renewVideoElement() {
+    var old = dom.video;
+    if (old) {
+      old.onerror = null;
+      old.onplaying = null;
+      old.onended = null;
+      old.onpause = null;
+      old.onloadedmetadata = null;
+      old.ontimeupdate = null;
+      try { old.pause(); } catch (e) {}
+      try { old.removeAttribute('src'); old.load(); } catch (e) {}
+      removeNativeTracks(old);
+    }
+    /* Elemento nuevo en vez de clonar: evita estados/layout heredados en iOS 8 */
+    var v = document.createElement('video');
+    v.id = 'video';
+    v.controls = true;
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('preload', 'metadata');
+    if (old && old.parentNode) old.parentNode.replaceChild(v, old);
+    dom.video = v;
+    return v;
+  }
+
+  function startPlayback(item, plan, startSec) {
+    var resume = 0;
+    if (startSec !== null && startSec !== undefined) {
+      resume = startSec;
+    } else {
+      var u = item.UserData || {};
+      if (u.PlaybackPositionTicks) resume = u.PlaybackPositionTicks / 10000000;
+      if (item.RunTimeTicks) {
+        var dur = item.RunTimeTicks / 10000000;
+        if (resume > dur - 30) resume = 0;
+      }
+    }
+
+    subLoadSeq++;
+    pstate = {
+      item: item,
+      plan: plan,
+      seek: resume,
+      seekDone: false,
+      started: false,
+      ended: false,
+      timer: null
+    };
+
+    var v = renewVideoElement();
+
+    /* Una sola capa fija activa: ocultar la ficha mientras se reproduce */
+    dom.detail.className = 'overlay hidden';
+    dom.player.className = 'overlay';
+    dom.player.scrollTop = 0;
+    dom.player.scrollLeft = 0;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    dom.playerTitle.textContent = item.Name || '';
+    dom.playerTitle.style.display = 'block';
+
+    /* Overlay de subtítulos: dejar el span preparado para cuando llegue el SRT */
+    dom.subOverlay.innerHTML = '<span></span>';
+    dom.subOverlay.className = (subCues && subCues.length > 0) ? '' : 'hidden';
+
+    v.onloadedmetadata = function () {
+      if (pstate && pstate.seek > 5 && !pstate.seekDone) {
+        pstate.seekDone = true;
+        try { v.currentTime = pstate.seek; } catch (e) {}
+      }
+    };
+    /* En pantalla completa nativa iOS oculta el HTML: usar la pista WebVTT nativa */
+    if (v.addEventListener) {
+      v.addEventListener('webkitbeginfullscreen', function () {
+        setNativeTracksMode(v, 'showing');
+        setTimeout(function () {
+          if (v.webkitDisplayingFullscreen) setNativeTracksMode(v, 'showing');
+        }, 150);
+      }, false);
+      v.addEventListener('webkitendfullscreen', function () {
+        setNativeTracksMode(v, 'hidden');
+        if (pstate && subCues && subCues.length) updateSubOverlay(v.currentTime || 0);
+      }, false);
+    }
+    v.ontimeupdate = function () {
+      if (pstate && subCues && subCues.length) updateSubOverlay(v.currentTime || 0);
+    };
+    v.onerror = onVideoError;
+    v.onplaying = onVideoPlaying;
+    v.onended = onVideoEnded;
+    v.onpause = function () {
+      if (dom.playerTitle) dom.playerTitle.style.display = 'block';
+      if (pstate && pstate.started && !pstate.ended) reportProgress();
+    };
+
+    v.src = plan.url;
+    try {
+      var pr = v.play();
+      if (pr && typeof pr['catch'] === 'function') {
+        pr['catch'](function () {
+          toast('Pulsa ▶ en los controles del vídeo para empezar');
+        });
+      }
+    } catch (e) {}
+  }
+
+  function onVideoPlaying() {
+    if (dom.playerTitle) dom.playerTitle.style.display = 'none';
+    if (!pstate || pstate.started) return;
+    pstate.started = true;
+    reportStart();
+  }
+
+  function onVideoEnded() {
+    if (!pstate) return;
+    if (dom.playerTitle) dom.playerTitle.style.display = 'block';
+    pstate.ended = true;
+    if (pstate.timer) { clearInterval(pstate.timer); pstate.timer = null; }
+    var info = playInfo();
+    apiPost('/Sessions/Playing/Stopped', {
+      ItemId: info.ItemId,
+      MediaSourceId: info.MediaSourceId,
+      PlaySessionId: info.PlaySessionId,
+      PositionTicks: info.PositionTicks
+    }, function () {});
+    if (pstate.item) {
+      pstate.item.UserData = pstate.item.UserData || {};
+      pstate.item.UserData.Played = true;
+    }
+  }
+
+  function onVideoError() {
+    if (!pstate) return;
+    if (dom.playerTitle) dom.playerTitle.style.display = 'block';
+    if (!pstate.plan || !pstate.plan.force) {
+      autoTranscodeFallback();
+      return;
+    }
+    var msg = 'El servidor no puede convertir este vídeo. Revisa la transcodificación del usuario en Jellyfin.';
+    toast(msg, true);
+    if (dom.playerTitle) dom.playerTitle.textContent = msg;
+  }
+
+  function updateSubOverlay(currentTime) {
+    if (!subCues || !subCues.length) {
+      dom.subOverlay.className = 'hidden';
+      return;
+    }
+    /* Búsqueda lineal (las pistas están ordenadas); suficiente para SRT */
+    var text = '';
+    for (var i = 0; i < subCues.length; i++) {
+      var cue = subCues[i];
+      if (currentTime >= cue.start && currentTime <= cue.end) {
+        text = cue.text;
+        break;
+      }
+    }
+    var span = dom.subOverlay.firstChild;
+    if (!span) {
+      dom.subOverlay.innerHTML = '<span></span>';
+      span = dom.subOverlay.firstChild;
+    }
+    if (text) {
+      dom.subOverlay.className = '';
+      if (span) span.textContent = text;
+    } else {
+      dom.subOverlay.className = 'hidden';
+    }
+  }
+
+  function currentPlaybackSeconds() {
+    var pos = 0;
+    try { pos = dom.video.currentTime || 0; } catch (e) {}
+    if (pos < 5 && pstate && pstate.seek) pos = pstate.seek;
+    return pos;
+  }
+
+  function autoTranscodeFallback() {
+    if (!pstate) return;
+    var item = pstate.item;
+    var pos = currentPlaybackSeconds();
+    var hlsRetry = pstate.plan && pstate.plan.mode === 'direct';
+    stopReporting();
+    hidePlayerOnly();
+    toast(hlsRetry ? 'Reintentando con HLS…' : 'Reintentando con conversión completa…');
+    preparePlayback(item, !hlsRetry, function (plan, err, subs) {
+      if (!plan) { toast('El servidor no puede convertir este vídeo', true); return; }
+      var si = chosenSubIndex(item, subs);
+      if (si >= 0) {
+        fetchAndPlayWithSubtitles(item, plan, si, pos);
+      } else {
+        subCues = null;
+        startPlayback(item, applySubtitles(plan, -1), pos);
+      }
+    }, hlsRetry);
+  }
+
+  function playInfo() {
+    var pos = 0;
+    try { pos = Math.floor((dom.video.currentTime || 0) * 10000000); } catch (e) {}
+    return {
+      ItemId: pstate.item.Id,
+      MediaSourceId: pstate.plan.msid,
+      PlaySessionId: pstate.plan.psid,
+      PositionTicks: pos,
+      IsPaused: !!(dom.video && dom.video.paused),
+      IsMuted: !!(dom.video && dom.video.muted),
+      CanSeek: true,
+      PlayMethod: pstate.plan.method
+    };
+  }
+
+  function reportStart() {
+    if (!pstate) return;
+    apiPost('/Sessions/Playing', playInfo(), function () {});
+    if (pstate.timer) clearInterval(pstate.timer);
+    pstate.timer = setInterval(function () {
+      if (!pstate || !dom.video || dom.video.paused || dom.video.ended) return;
+      apiPost('/Sessions/Playing/Progress', playInfo(), function () {});
+    }, 10000);
+  }
+
+  function reportProgress() {
+    if (!pstate) return;
+    apiPost('/Sessions/Playing/Progress', playInfo(), function () {});
+  }
+
+  function stopReporting() {
+    if (!pstate) return null;
+    var info = playInfo();
+    if (pstate.timer) { clearInterval(pstate.timer); pstate.timer = null; }
+    apiPost('/Sessions/Playing/Stopped', {
+      ItemId: info.ItemId,
+      MediaSourceId: info.MediaSourceId,
+      PlaySessionId: info.PlaySessionId,
+      PositionTicks: info.PositionTicks
+    }, function () {});
+    if (pstate.item) {
+      pstate.item.UserData = pstate.item.UserData || {};
+      pstate.item.UserData.PlaybackPositionTicks = info.PositionTicks;
+    }
+    return info;
+  }
+
+  function closePlayer() {
+    var item = pstate ? pstate.item : null;
+    stopReporting();
+    /* re-render detail before hiding the player so the transition is seamless */
+    if (item && currentItem && currentItem.Id === item.Id) {
+      dom.detail.className = 'overlay';
+      renderDetail(currentItem);
+    }
+    hidePlayerOnly();
+  }
+
+  function hidePlayerOnly() {
+    var v = dom.video;
+    v.onerror = null;
+    v.onplaying = null;
+    v.onended = null;
+    v.onpause = null;
+    v.onloadedmetadata = null;
+    v.ontimeupdate = null;
+    try { v.pause(); } catch (e) {}
+    try { v.removeAttribute('src'); v.load(); } catch (e) {}
+    removeNativeTracks(v);
+    pstate = null;
+    subCues = null;
+    dom.player.className = 'overlay hidden';
+    dom.subOverlay.className = 'hidden';
+    dom.subOverlay.innerHTML = '';
+  }
+
+  function hideOverlays() {
+    pstate = null;
+    subCues = null;
+    dom.player.className = 'overlay hidden';
+    dom.detail.className = 'overlay hidden';
+    dom.detail.innerHTML = '';
+    dom.subOverlay.className = 'hidden';
+    dom.subOverlay.innerHTML = '';
+    var v = dom.video;
+    v.onerror = null;
+    v.onplaying = null;
+    v.onended = null;
+    v.onpause = null;
+    v.ontimeupdate = null;
+    try { v.pause(); v.removeAttribute('src'); } catch (e) {}
+    removeNativeTracks(v);
+  }
+
+  function forceCompatible() {
+    if (!pstate) return;
+    var item = pstate.item;
+    var pos = currentPlaybackSeconds();
+    stopReporting();
+    hidePlayerOnly();
+    toast('Preparando conversión completa…');
+    preparePlayback(item, true, function (plan, err, subs) {
+      if (!plan) { toast('El servidor no puede convertir este vídeo', true); return; }
+      var si = chosenSubIndex(item, subs);
+      if (si >= 0) {
+        fetchAndPlayWithSubtitles(item, plan, si, pos);
+      } else {
+        subCues = null;
+        startPlayback(item, applySubtitles(plan, -1), pos);
+      }
+      toast('Reproduciendo con conversión completa');
+    });
+  }
+
+  /* ------------------------------------------------------------ Settings */
+
+  function renderSettings() {
+    view = { kind: 'settings' };
+    setActive('settings');
+    var opts = '';
+    for (var k in QUALITY) {
+      if (!QUALITY.hasOwnProperty(k)) continue;
+      opts += '<option value="' + k + '"' + (state.quality === k ? ' selected' : '') + '>' +
+        esc(QUALITY[k].label) + '</option>';
+    }
+    dom.content.innerHTML = '<div class="section-title">Ajustes</div><div class="panel">' +
+      '<label class="lbl" for="setServer">Servidor</label>' +
+      '<input id="setServer" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" value="' +
+      esc(state.server) + '">' +
+      '<p class="hint">Si cambias el servidor tendrás que iniciar sesión de nuevo.</p>' +
+      '<label class="lbl" for="setQuality">Calidad de conversión</label>' +
+      '<select id="setQuality">' + opts + '</select>' +
+      '<p class="hint">Solo afecta a los vídeos que el NAS tenga que convertir. El vídeo compatible se copia sin recodificar (remux HLS).</p>' +
+      '<label class="check"><input id="setForce" type="checkbox"' + (state.forceTranscode ? ' checked' : '') +
+      '> Forzar conversión completa (si un vídeo no se reproduce)</label>' +
+      '<p class="hint">Recodifica también el vídeo; consume más CPU. Normalmente no es necesario.</p>' +
+      '<div class="rowbtns"><button id="btnSave" class="btn-primary">Guardar</button>' +
+      '<button id="btnLogout">Cerrar sesión</button></div>' +
+      '<div class="about">Jellyfin iPad 3 · cliente ligero para iOS 8.4<br>' +
+      'Vídeo: H.264 ≤1080p · Audio: AAC estéreo · Subtítulos: overlay HTML<br>' +
+      'Dispositivo: ' + esc(state.deviceId) + '</div></div>';
+
+    $('btnSave').onclick = saveSettings;
+    $('btnLogout').onclick = logout;
+  }
+
+  function saveSettings() {
+    var s = $('setServer').value.replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    var q = $('setQuality').value;
+    var f = $('setForce').checked;
+
+    if (s !== state.server) {
+      state.server = s;
+      state.token = '';
+      state.userId = '';
+      state.userName = '';
+      state.quality = q;
+      state.forceTranscode = f;
+      playCache = {};
+      subChoice = {};
+      savePrefs();
+      showLogin();
+      toast('Servidor cambiado: inicia sesión');
+      return;
+    }
+    state.quality = q;
+    state.forceTranscode = f;
+    playCache = {};
+    savePrefs();
+    toast('Ajustes guardados');
+  }
+
+  /* ---------------------------------------------------------------- Boot */
+
+  function bindStatic() {
+    dom.login = $('login');
+    dom.main = $('main');
+    dom.content = $('content');
+    dom.detail = $('detail');
+    dom.player = $('player');
+    dom.video = $('video');
+    dom.playerTitle = $('playerTitle');
+    dom.subOverlay = $('subOverlay');
+
+    $('loginForm').onsubmit = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      doLogin();
+      return false;
+    };
+    $('btnHome').onclick = loadHome;
+    $('btnSearch').onclick = showSearch;
+    $('btnSettings').onclick = renderSettings;
+    $('btnClosePlayer').onclick = closePlayer;
+    $('btnCompat').onclick = forceCompatible;
+  }
+
+  function boot() {
+    readPrefs();
+    if (qs('proxy') === '1') {
+      state.server = location.protocol + '//' + location.host + '/jellyfin';
+      savePrefs();
+    }
+    var forcedServer = qs('server');
+    if (forcedServer) {
+      forcedServer = forcedServer.replace(/\/+$/, '');
+      if (state.server !== forcedServer) {
+        state.server = forcedServer;
+        state.token = '';
+        state.userId = '';
+        savePrefs();
+      }
+    }
+    bindStatic();
+    if (state.token && state.userId && state.server) {
+      detectApi(state.server, function (style, version) {
+        state.apiStyle = style;
+        state.serverVersion = version;
+        savePrefs();
+        showApp();
+        apiGet('/Users/' + state.userId, function (err) {
+          if (err && err.auth) {
+            clearAuth();
+            hideOverlays();
+            showLogin();
+            toast('La sesión ha caducado', true);
+          }
+        });
+      });
+    } else {
+      showLogin();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
