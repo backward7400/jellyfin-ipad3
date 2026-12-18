@@ -10,7 +10,7 @@ Registro cronológico del proyecto. Complementa el historial de Git con las deci
 
 ### 1. Verificación de coherencia entre documentación, proxy y app
 
-**Objetivo:** comprobar que `README.md` y `ESTADO_PROYECTO.md` describían lo que realmente había en `proxy_server.py` e `index.html`.
+**Objetivo:** comprobar que `README.md` describía lo que realmente había en `proxy_server.py` e `index.html`.
 
 **Comprobaciones realizadas:**
 
@@ -39,9 +39,6 @@ Cambios realizados:
   - Actualizado el flujo de reproducción: los subtítulos no cambian el plan del servidor ni recodifican el vídeo.
   - Actualizadas las tablas de decisión del reproductor, limitaciones, solución de problemas y detalles técnicos.
   - El filtro del proxy queda documentado como heredado y fuera del uso normal.
-- **`ESTADO_PROYECTO.md`:**
-  - Actualizada la sección de `index.html` al estado real.
-  - El filtro del proxy queda marcado como heredado.
 - **`index.html`:**
   - Eliminado el ajuste “Idioma preferido de subtítulos”, que había quedado sin efecto cuando `chosenSubIndex()` pasó a devolver `-1` por defecto.
   - Eliminados `state.subLang` y la función `languageMatches()`, ya sin uso.
@@ -148,8 +145,6 @@ Cambios realizados:
 - `index.html`: cliente activo con overlay HTML, pista WebVTT nativa para pantalla completa, arranque de vídeo inmediato, scroll bloqueado y una sola capa fija durante la reproducción.
 - `proxy_server.py`: upstream configurable (`host`, `https://host` o `http://host:8096`), caché solo en estáticos, sirve únicamente `/` e `/index.html`, oculta credenciales en logs y marca la página con `window.__JELLYFIN_PROXY__` para que el cliente use el proxy sin depender de `?proxy=1`.
 - `README.md`: manual de uso y despliegue.
-- `ESTADO_PROYECTO.md`: estado de traspaso y diagnóstico.
-- `DESPLIEGUE_NAS.md`: guía de despliegue y diagnóstico TLS.
 - `docker-compose.yml`: despliegue en contenedor con `--network host` y Jellyfin local por HTTP.
 - `CHANGELOG.md`: este historial.
 
@@ -187,27 +182,21 @@ Cambios realizados:
 - `python3 -m py_compile proxy_server.py` → correcto.
 - Repositorio Git local inicializado (`main`) con el estado funcional y `.gitignore`.
 - Proxy nuevo arrancado en el puerto `8080` (sustituye al anterior); `GET /` y `/jellyfin/System/Info/Public` → `200`, `/proxy_server.py` → `404`.
-- Diagnóstico TLS preliminar en el iPad por SSH documentado en la sección 6.4 de `ESTADO_PROYECTO.md`; sin cambios en el iPad.
+- Diagnóstico TLS preliminar en el iPad por SSH; sin cambios en el iPad.
 - Eliminada la copia temporal `/tmp/opencode/ipad-http.localstorage` y los archivos temporales de inspección de certificados.
 - Repositorio publicado en GitHub: `git@github.com:backward7400/jellyfin-ipad3.git`, rama `main`.
-- Añadida la guía [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md) con el despliegue en el NAS y la observación del certificado para Hermes.
 
 ### Archivos del proyecto
 
 - `index.html`: cliente web activo.
 - `proxy_server.py`: proxy HTTP local configurable.
 - `README.md`: manual de uso y despliegue.
-- `ESTADO_PROYECTO.md`: estado de traspaso y diagnóstico.
-- `DESPLIEGUE_NAS.md`: guía de despliegue en el NAS y observación/prueba del certificado TLS.
 - `CHANGELOG.md`: historial cronológico de cambios.
 - `.gitignore`: exclusión de logs, `__pycache__` y temporales.
 
-### Documento de despliegue en NAS
+### Notas de despliegue y TLS
 
-Se añadió [`DESPLIEGUE_NAS.md`](DESPLIEGUE_NAS.md) con:
-
-- Instrucciones para clonar y ejecutar `proxy_server.py` en el NAS (incluido ejemplo de servicio `systemd`).
+- Instrucciones para clonar y ejecutar `proxy_server.py` en un NAS (incluido ejemplo de servicio `systemd`).
 - Comprobaciones `curl` esperadas y URL `?proxy=1` para el iPad.
-- Observación detallada del certificado actual: raíces del iPad ya actualizadas, `TLSFix` solo para `com.apple.CFNetwork`, servidor solo TLS 1.2/1.3 con ECDSA `YE2 → Root YE → ISRG Root X2 → ISRG Root X1` y sin cadena RSA.
-- Procedimiento recomendado para emitir con `acme.sh --keylength 2048` un certificado RSA de Let's Encrypt con cadena clásica a `ISRG Root X1`, importarlo en DSM, asignarlo al proxy inverso de `jellyfin.example.com` y verificarlo con `openssl`.
+- Observación del certificado ECDSA moderno de Let's Encrypt y de la limitación de AVFoundation en iOS 8; procedimiento recomendado para emitir un certificado RSA 2048 con cadena clásica a `ISRG Root X1`.
 - Plan alternativo si el certificado RSA tampoco resuelve la reproducción directa.
