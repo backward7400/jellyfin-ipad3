@@ -246,4 +246,4 @@ La decisión de copiar o recodificar la sigue tomando el servidor: la app envía
 
 ## 9. Licencia
 
-MIT. Ver [`LICENSE`](LICENSE).
+GPL-3.0-or-later. Copyright (c) 2026 backward7400. Ver [`LICENSE`](LICENSE).

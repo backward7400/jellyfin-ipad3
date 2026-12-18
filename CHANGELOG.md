@@ -154,7 +154,7 @@ Cambios realizados:
 - `Cache-Control: no-store` se aplica solo a los estáticos; se respetan las cabeceras de caché de Jellyfin para medios.
 - `index.html`: comprobación de sesión con `pViews()` (coherente con Jellyfin 12) y `hideOverlays()` detiene el envío de progreso y manda `Stopped`.
 - El proxy inyecta una marca en la página servida para que la app detecte el proxy automáticamente aunque se abra sin `?proxy=1` o desde un icono de pantalla de inicio.
-- Repositorio saneado y publicado como software libre bajo licencia MIT.
+- Repositorio saneado y publicado como software libre bajo licencia GPL-3.0.
 
 ## Pendientes opcionales
 
