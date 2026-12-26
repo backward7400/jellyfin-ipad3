@@ -6,6 +6,21 @@ Registro cronológico del proyecto. Complementa el historial de Git con las deci
 
 ---
 
+## 26 de diciembre de 2026 · Repaso visual (solo CSS e iconos SVG)
+
+- Objetivo: interfaz más cuidada sin añadir dependencias, recursos externos ni JS de peso (iOS 8 / iPad 3).
+- `index.html`:
+  - Tema oscuro más contrastado (`#07090e` de fondo, superficies `#0f1219`, bordes translúcidos) y azul Jellyfin (`#00a4dc`) como acento, con toque violeta en el icono del logo.
+  - Barra superior con marca «Jellyfin» e iconos SVG en línea (Inicio, Buscar, Ajustes) y pestaña activa con subrayado azul.
+  - Títulos de sección en mayúsculas con barra azul; bibliotecas como botones con icono según su tipo (`libIcon()`, solo añade SVG en línea al HTML generado).
+  - Tarjetas con borde sutil y radio 10, barra de progreso sobre pista oscura; rejilla y carrusel sin cambios de lógica.
+  - Ficha: póster con sombra, título 26 px, botón principal limitado a 420 px de ancho, botones secundarios más cómodos, sinopsis con ancho de lectura y episodios en tarjeta con filas separadas.
+  - Login: tarjeta centrada y con más aire, logo con icono degradado, etiquetas en mayúsculas y campos con foco azul.
+  - Ajustes en tarjeta; toast con borde; cargador giratorio CSS (`.loading:before`) y estilos de scrollbar (solo navegadores de escritorio).
+  - El único degradado es el del icono del logo; el resto son colores planos.
+- Sin cambios en `proxy_server.py`, en la API ni en la lógica de reproducción/subtítulos. Sin `var()` CSS (no existe en iOS 8) ni gradientes en elementos repetidos.
+- Comprobado: `index.html` pasa `node --check` y sigue siendo ES5 puro (sin `let`/`const`/flechas/`fetch`/`Promise`); renderizado con un mock de Jellyfin en Chromium (login, inicio, biblioteca, ficha de serie y de película, ajustes; horizontal y vertical) sin errores de consola.
+
 ## 18 de diciembre de 2026 · Sesión de verificación y correcciones
 
 ### 1. Verificación de coherencia entre documentación, proxy y app
