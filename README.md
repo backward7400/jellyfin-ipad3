@@ -154,7 +154,7 @@ Si cambias de servidor o de certificado, revisa:
    - Pásalo al iPad (correo, Archivos, o abriéndolo desde una URL) e instálalo en **Ajustes → General → Perfiles**.
    - En iOS 8.4 queda confiado al instalar el perfil (la pantalla “Confianza de certificados” es de iOS 10.3+).
    - Si no lo confías, la app mostrará “No se pudo conectar” (Safari devuelve error de red, no un 401).
-2. **El certificado debe incluir el nombre que usas.** Si entras por `https://192.168.1.50:8920`, el certificado debe tener esa IP en `subjectAltName`. Si entras por dominio, debe incluir el dominio.
+2. **El certificado debe incluir el nombre que usas.** Si entras por `https://IP-DEL-SERVIDOR:8920`, el certificado debe incluir esa IP en `subjectAltName`. Si entras por dominio, debe incluir el dominio.
 3. **TLS 1.2.** iOS 8.4 no soporta TLS 1.3. En el NAS/reverse proxy deja habilitado TLS 1.2 (y 1.1 si hace falta), con cifrados compatibles (AES-GCM, RSA 2048). Evita perfiles “solo TLS 1.3”.
 4. **HTTP/1.1.** iOS 8 no negocia HTTP/2; el proxy debe seguir sirviendo HTTP/1.1 a clientes antiguos (lo normal).
 5. **Sin contenido mixto.** Si publicas la página por HTTPS, Jellyfin también debe ser HTTPS. (Al revés, página HTTP → API HTTPS, sí funciona, pero no es recomendable).
